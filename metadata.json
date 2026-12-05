@@ -1,0 +1,6 @@
+{
+  "name": "Diyarbakır Direksiyon Şükran Ceylan",
+  "description": "Diyarbakır'da M.E.B. onaylı Usta Öğretici Şükran Ceylan ile özel direksiyon dersi, ehliyet sınavına hazırlık ve trafik pratiği eğitimi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
