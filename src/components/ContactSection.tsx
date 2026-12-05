@@ -1,4 +1,4 @@
-import {useState, type FormEvent} from 'react';
+import {useState, type MouseEvent} from 'react';
 import {
   ExternalLink,
   Instagram,
@@ -15,16 +15,18 @@ export function ContactSection() {
   const [selectedService, setSelectedService] = useState(SERVICES[0].title);
   const [formError, setFormError] = useState('');
 
-  const handleQuickWhatsAppSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = studentName.trim();
-    if (!trimmed) {
+  const trimmedName = studentName.trim();
+  const customWhatsAppUrl = buildWhatsAppUrl(
+    `Merhaba Şükran Hanım, ben ${trimmedName}. "${selectedService}" hakkında bilgi almak istiyorum.`,
+  );
+
+  const handleQuickWhatsAppClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!trimmedName) {
+      e.preventDefault();
       setFormError('Lütfen adınızı yazın veya doğrudan aşağıdaki WhatsApp butonunu kullanın.');
       return;
     }
     setFormError('');
-    const message = `Merhaba Şükran Hanım, ben ${trimmed}. "${selectedService}" hakkında bilgi almak istiyorum.`;
-    window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -174,11 +176,7 @@ export function ContactSection() {
             </div>
 
             {/* Quick WhatsApp Message Builder */}
-            <form
-              onSubmit={handleQuickWhatsAppSubmit}
-              noValidate
-              className="rounded-2xl border border-[#14243A]/10 bg-white p-6"
-            >
+            <div className="rounded-2xl border border-[#14243A]/10 bg-white p-6">
               <h3 className="font-display text-base font-bold text-[#14243A]">
                 Hızlı WhatsApp Mesajı Hazırla
               </h3>
@@ -236,14 +234,17 @@ export function ContactSection() {
                 </p>
               )}
 
-              <button
-                type="submit"
+              <a
+                href={trimmedName ? customWhatsAppUrl : '#iletisim'}
+                target={trimmedName ? '_blank' : undefined}
+                rel={trimmedName ? 'noopener noreferrer' : undefined}
+                onClick={handleQuickWhatsAppClick}
                 className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#D8AA65] px-5 py-2.5 text-sm font-bold text-[#14243A] transition-colors duration-150 hover:bg-[#cfa057] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14243A]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>WhatsApp ile Gönder</span>
-              </button>
-            </form>
+              </a>
+            </div>
           </div>
 
           {/* Right Column: Google Maps Location Card */}
